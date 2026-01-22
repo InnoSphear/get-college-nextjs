@@ -87,7 +87,6 @@ const collegeSchema = new mongoose.Schema(
 
     logo: String,
 
-    // ✅ Simple images array - only this was added
     images: [
       {
         url: String,
@@ -97,13 +96,14 @@ const collegeSchema = new mongoose.Schema(
 
     /**
      * 🎓 COURSE + ACADEMIC FEES ONLY
+     * CHANGED: Using strings instead of ObjectId references
      */
     courses: [
       {
         course: {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: "Course",
+          type: String, // CHANGED: From ObjectId to String
           required: true,
+          trim: true,
         },
 
         level: {
@@ -134,10 +134,10 @@ const collegeSchema = new mongoose.Schema(
 
         seats: Number,
 
-        examsAccepted: [
+        examsAccepted: [  // CHANGED: From ObjectId array to String array
           {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Exam",
+            type: String,
+            trim: true,
           },
         ],
       },
